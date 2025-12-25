@@ -100,22 +100,28 @@ export async function registerRoutes(
       return res.status(404).json({ message: 'Scan not found' });
     }
 
-    // Simulate reversing the hack and mirroring the hacker back
+    // Simulate reversing the hack, countering, and blocking
     const updated = await storage.updateScan(id, {
       status: "secure",
       threatLevel: "none",
       detectedThreats: [
         {
-          type: "Counter-Mirror Active",
-          source: "Remote Attacker Device",
+          type: "Remote Proxy Deactivated",
+          source: "Global Network Guard",
           timestamp: new Date().toISOString(),
-          details: "Mirror reversed. You now have full visibility of the hacker's screen. Viewing file system... Root access granted."
+          details: "Intercepted attacker proxy at 192.168.1.105. Tunnel collapsed. Connection terminated permanently."
         },
         {
-          type: "Hacker Revealed",
-          source: "192.168.1.105",
+          type: "Attacker Blocked",
+          source: "Hardware Firewall",
           timestamp: new Date().toISOString(),
-          details: "Hacker device identified as 'Kali-Linux-VM'. Current active window: 'Browser (Searching: mirror hack tutorial)'."
+          details: "MAC: 00:1A:2B:3C:4D:5E blacklisted. All inbound traffic from this source is now dropped at the gateway."
+        },
+        {
+          type: "Counter-Mirror Active",
+          source: "Hacker Device (Kali-Linux-VM)",
+          timestamp: new Date().toISOString(),
+          details: "Injected reverse stream. Hacker's desktop is visible. Accessing session data... done."
         }
       ]
     } as any);
