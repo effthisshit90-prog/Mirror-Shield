@@ -67,15 +67,21 @@ export async function registerRoutes(
       detectedThreats: [
         {
           type: "Screen Mirroring",
-          source: "192.168.1.105",
+          source: "192.168.1.105 (Remote Attacker)",
           timestamp: new Date().toISOString(),
-          details: "Unauthorized VNC session detected on port 5900"
+          details: "Unauthorized VNC/Mirroring session detected. Protocol: RDP-Sim. Location: Remote Proxy."
+        },
+        {
+          type: "Active Mirror Reveal",
+          source: "MAC: 00:1A:2B:3C:4D:5E",
+          timestamp: new Date().toISOString(),
+          details: "Revealing mirror stream: Attacker is viewing active desktop. Stream ID: HACK_99."
         },
         {
           type: "Data Exfiltration",
           source: "Unknown Device (Android)",
           timestamp: new Date().toISOString(),
-          details: "Background data transfer active"
+          details: "Background data transfer active. Transferring: Contacts, Photos."
         }
       ]
     } as any);
@@ -94,11 +100,18 @@ export async function registerRoutes(
       return res.status(404).json({ message: 'Scan not found' });
     }
 
-    // Simulate reversing the hack
+    // Simulate reversing the hack with "Permanent Protection"
     const updated = await storage.updateScan(id, {
       status: "secure",
       threatLevel: "none",
-      detectedThreats: []
+      detectedThreats: [
+        {
+          type: "Permanent Firewall",
+          source: "System Guard",
+          timestamp: new Date().toISOString(),
+          details: "Reversed mirroring protocol and deployed permanent hardware-level encryption."
+        }
+      ]
     } as any);
 
     res.json(updated);
