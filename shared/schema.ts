@@ -6,7 +6,7 @@ import { z } from "zod";
 // === TABLE DEFINITIONS ===
 export const scans = pgTable("scans", {
   id: serial("id").primaryKey(),
-  status: text("status", { enum: ["idle", "scanning", "detected", "secure"] }).notNull().default("idle"),
+  status: text("status", { enum: ["idle", "scanning", "detected", "secure", "countering"] }).notNull().default("idle"),
   threatLevel: text("threat_level", { enum: ["none", "low", "medium", "critical"] }).default("none"),
   detectedThreats: jsonb("detected_threats").$type<{
     type: string;
