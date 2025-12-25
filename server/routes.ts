@@ -26,6 +26,15 @@ export async function registerRoutes(
     }
   });
 
+  app.get(api.scans.latest.path, async (req, res) => {
+    const scan = await storage.getLatestScan();
+    if (!scan) {
+      // Return a default empty scan object instead of 404 to satisfy the frontend if it's polling
+      return res.json({ id: 0, status: "idle", threatLevel: "none", detectedThreats: [] });
+    }
+    res.json(scan);
+  });
+
   app.get(api.scans.get.path, async (req, res) => {
     const id = Number(req.params.id);
     if (isNaN(id)) {
@@ -34,15 +43,6 @@ export async function registerRoutes(
     const scan = await storage.getScan(id);
     if (!scan) {
       return res.status(404).json({ message: 'Scan not found' });
-    }
-    res.json(scan);
-  });
-  
-  app.get(api.scans.latest.path, async (req, res) => {
-    const scan = await storage.getLatestScan();
-    if (!scan) {
-      // Return a default empty scan object instead of 404 to satisfy the frontend if it's polling
-      return res.json({ id: 0, status: "idle", threatLevel: "none", detectedThreats: [] });
     }
     res.json(scan);
   });
@@ -78,7 +78,7 @@ export async function registerRoutes(
           details: "Background data transfer active"
         }
       ]
-    });
+    } as any);
 
     res.json(updated);
   });
@@ -99,7 +99,7 @@ export async function registerRoutes(
       status: "secure",
       threatLevel: "none",
       detectedThreats: []
-    });
+    } as any);
 
     res.json(updated);
   });

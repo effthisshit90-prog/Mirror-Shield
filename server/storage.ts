@@ -30,7 +30,7 @@ export class DatabaseStorage implements IStorage {
     return scan;
   }
 
-  async updateScan(id: number, updates: Partial<Scan>): Promise<Scan> {
+  async updateScan(id: number, updates: any): Promise<Scan> {
     const [updated] = await db
       .update(scans)
       .set(updates)

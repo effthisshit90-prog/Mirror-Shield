@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, buildUrl, type CreateScanRequest } from "@shared/routes";
+import { api, buildUrl } from "@shared/routes";
+import { type InsertScan } from "@shared/schema";
 
 // GET /api/scans/latest
 export function useLatestScan() {
@@ -27,7 +28,10 @@ export function useScan(id: number) {
       return api.scans.get.responses[200].parse(await res.json());
     },
     enabled: !!id,
-    refetchInterval: (data) => (data?.status === 'scanning' ? 1000 : false),
+    refetchInterval: (query) => {
+      const data = query.state.data as any;
+      return data?.status === 'scanning' ? 1000 : false;
+    },
   });
 }
 
@@ -35,7 +39,7 @@ export function useScan(id: number) {
 export function useCreateScan() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (data: CreateScanRequest = {}) => {
+    mutationFn: async (data: InsertScan) => {
       const res = await fetch(api.scans.create.path, {
         method: api.scans.create.method,
         headers: { "Content-Type": "application/json" },
