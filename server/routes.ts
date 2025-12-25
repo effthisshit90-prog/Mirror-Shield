@@ -100,16 +100,22 @@ export async function registerRoutes(
       return res.status(404).json({ message: 'Scan not found' });
     }
 
-    // Simulate reversing the hack with "Permanent Protection"
+    // Simulate reversing the hack and mirroring the hacker back
     const updated = await storage.updateScan(id, {
       status: "secure",
       threatLevel: "none",
       detectedThreats: [
         {
-          type: "Permanent Firewall",
-          source: "System Guard",
+          type: "Counter-Mirror Active",
+          source: "Remote Attacker Device",
           timestamp: new Date().toISOString(),
-          details: "Reversed mirroring protocol and deployed permanent hardware-level encryption."
+          details: "Mirror reversed. You now have full visibility of the hacker's screen. Viewing file system... Root access granted."
+        },
+        {
+          type: "Hacker Revealed",
+          source: "192.168.1.105",
+          timestamp: new Date().toISOString(),
+          details: "Hacker device identified as 'Kali-Linux-VM'. Current active window: 'Browser (Searching: mirror hack tutorial)'."
         }
       ]
     } as any);
