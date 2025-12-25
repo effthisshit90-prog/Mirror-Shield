@@ -112,16 +112,16 @@ export async function registerRoutes(
           details: "Intercepted attacker proxy at 192.168.1.105. Tunnel collapsed. Connection terminated permanently."
         },
         {
-          type: "Attacker Blocked",
+          type: "Attacker Blocked & Blacklisted",
           source: "Hardware Firewall",
           timestamp: new Date().toISOString(),
-          details: "MAC: 00:1A:2B:3C:4D:5E blacklisted. All inbound traffic from this source is now dropped at the gateway."
+          details: "MAC: 00:1A:2B:3C:4D:5E and IP range 192.168.1.0/24 blacklisted. All inbound traffic dropped."
         },
         {
           type: "Counter-Mirror Active",
           source: "Hacker Device (Kali-Linux-VM)",
           timestamp: new Date().toISOString(),
-          details: "Injected reverse stream. Hacker's desktop is visible. Accessing session data... done."
+          details: "Reverse stream established. Attacker's active session is isolated. Mirroring hacker's screen..."
         }
       ]
     } as any);
