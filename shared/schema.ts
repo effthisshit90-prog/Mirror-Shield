@@ -1,18 +1,42 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+
+import { pgTable, text, serial, timestamp, boolean, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+// === TABLE DEFINITIONS ===
+export const scans = pgTable("scans", {
+  id: serial("id").primaryKey(),
+  status: text("status", { enum: ["idle", "scanning", "detected", "secure"] }).notNull().default("idle"),
+  threatLevel: text("threat_level", { enum: ["none", "low", "medium", "critical"] }).default("none"),
+  detectedThreats: jsonb("detected_threats").$type<{
+    type: string;
+    source: string;
+    timestamp: string;
+    details: string;
+  }[]>().default([]),
+  deviceInfo: text("device_info"),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+// === BASE SCHEMAS ===
+export const insertScanSchema = createInsertSchema(scans).omit({ 
+  id: true, 
+  createdAt: true,
+  status: true,
+  threatLevel: true,
+  detectedThreats: true 
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+// === EXPLICIT API CONTRACT TYPES ===
+export type Scan = typeof scans.$inferSelect;
+export type InsertScan = z.infer<typeof insertScanSchema>;
+
+// Request types
+export type CreateScanRequest = InsertScan;
+export type UpdateScanStatusRequest = {
+  status: Scan["status"];
+};
+
+// Response types
+export type ScanResponse = Scan;
+export type ScansListResponse = Scan[];
