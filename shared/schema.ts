@@ -15,6 +15,12 @@ export const scans = pgTable("scans", {
     details: string;
   }[]>().default([]),
   deviceInfo: text("device_info"),
+  hackerScreenData: jsonb("hacker_screen_data").$type<{
+    activeWindow: string;
+    filesVisible: string[];
+    recentCommands: string[];
+    screenshotUrl: string;
+  }>(),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
