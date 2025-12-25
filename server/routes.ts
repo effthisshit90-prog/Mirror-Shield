@@ -27,7 +27,11 @@ export async function registerRoutes(
   });
 
   app.get(api.scans.get.path, async (req, res) => {
-    const scan = await storage.getScan(Number(req.params.id));
+    const id = Number(req.params.id);
+    if (isNaN(id)) {
+      return res.status(400).json({ message: 'Invalid scan ID' });
+    }
+    const scan = await storage.getScan(id);
     if (!scan) {
       return res.status(404).json({ message: 'Scan not found' });
     }
@@ -37,7 +41,8 @@ export async function registerRoutes(
   app.get(api.scans.latest.path, async (req, res) => {
     const scan = await storage.getLatestScan();
     if (!scan) {
-      return res.status(404).json({ message: 'No scans found' });
+      // Return a default empty scan object instead of 404 to satisfy the frontend if it's polling
+      return res.json({ id: 0, status: "idle", threatLevel: "none", detectedThreats: [] });
     }
     res.json(scan);
   });
@@ -46,6 +51,9 @@ export async function registerRoutes(
   // In a real app, this would be a background job, but here we trigger it via API for simplicity
   app.post(api.scans.simulate.path, async (req, res) => {
     const id = Number(req.params.id);
+    if (isNaN(id)) {
+      return res.status(400).json({ message: 'Invalid scan ID' });
+    }
     const scan = await storage.getScan(id);
     
     if (!scan) {
@@ -77,6 +85,9 @@ export async function registerRoutes(
 
   app.post(api.scans.reverse.path, async (req, res) => {
     const id = Number(req.params.id);
+    if (isNaN(id)) {
+      return res.status(400).json({ message: 'Invalid scan ID' });
+    }
     const scan = await storage.getScan(id);
     
     if (!scan) {
