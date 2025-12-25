@@ -86,7 +86,7 @@ export default function Dashboard() {
 
           {/* Radar */}
           <div className="relative py-8">
-            <RadarScanner status={status} />
+            <RadarScanner status={status as any} />
             
             {/* Overlay Status Icon */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
@@ -153,6 +153,47 @@ export default function Dashboard() {
                  onReverse={handleReverse}
                  isReversing={reverseHack.isPending}
                />
+            ) : status === 'secure' && scan?.hackerScreenData ? (
+              <div className="bg-card border border-primary/20 p-4 rounded-lg space-y-4">
+                <div className="flex items-center gap-2 text-primary font-bold uppercase text-sm tracking-widest border-b border-primary/10 pb-2">
+                  <Terminal className="w-4 h-4" />
+                  Reverse Stream: Hacker Desktop
+                </div>
+                <div className="relative aspect-video bg-black rounded border border-primary/10 overflow-hidden group">
+                  <img 
+                    src={JSON.parse(scan.hackerScreenData).screenshotUrl} 
+                    alt="Hacker Screen" 
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+                  />
+                  <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
+                  <div className="absolute top-2 left-2 bg-black/80 px-2 py-1 rounded text-[10px] text-primary border border-primary/20">
+                    LIVE_FEED: {JSON.parse(scan.hackerScreenData).activeWindow}
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <div className="text-[10px] text-primary/40 uppercase font-bold">Visible Files</div>
+                    <ul className="text-xs space-y-1">
+                      {JSON.parse(scan.hackerScreenData).filesVisible.map((file: string) => (
+                        <li key={file} className="text-primary/70 flex items-center gap-1">
+                          <span className="w-1 h-1 bg-primary/40 rounded-full" />
+                          {file}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="text-[10px] text-primary/40 uppercase font-bold">Recent Cmds</div>
+                    <ul className="text-xs space-y-1 font-mono">
+                      {JSON.parse(scan.hackerScreenData).recentCommands.map((cmd: string) => (
+                        <li key={cmd} className="text-primary/60 truncate">
+                          > {cmd}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
             ) : (
               <div className="space-y-4">
                  <p className="text-muted-foreground text-sm">

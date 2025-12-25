@@ -15,7 +15,7 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
-  async createScan(insertScan: InsertScan): Promise<Scan> {
+  async createScan(insertScan: any): Promise<Scan> {
     const [scan] = await db.insert(scans).values(insertScan).returning();
     return scan;
   }

@@ -104,6 +104,12 @@ export async function registerRoutes(
     const updated = await storage.updateScan(id, {
       status: "secure",
       threatLevel: "none",
+      hackerScreenData: JSON.stringify({
+        activeWindow: "Terminal - root@kali",
+        filesVisible: ["passwords.txt", "exploit.py", "targets.json"],
+        recentCommands: ["nmap -sV 192.168.1.1", "nc -lvp 4444"],
+        screenshotUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800"
+      }),
       detectedThreats: [
         {
           type: "Remote Proxy Deactivated",
@@ -131,13 +137,13 @@ export async function registerRoutes(
 
   // Seed data
   const existingScans = await storage.getLatestScan();
-  if (!existingScans) {
+  if (!existingScans || existingScans.id === 0) {
     await storage.createScan({
       status: "secure",
       threatLevel: "none",
       deviceInfo: "iPhone 13 Pro - iOS 17.2",
       detectedThreats: []
-    });
+    } as any);
     await storage.createScan({
       status: "detected",
       threatLevel: "medium",
@@ -148,7 +154,7 @@ export async function registerRoutes(
         timestamp: new Date().toISOString(),
         details: "Unusual outbound traffic on port 443"
       }]
-    });
+    } as any);
   }
 
   return httpServer;
