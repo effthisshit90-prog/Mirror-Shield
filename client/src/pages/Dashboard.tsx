@@ -286,6 +286,27 @@ export default function Dashboard() {
                     </div>
                   </div>
                 </div>
+
+                <div className="space-y-2 border-t border-primary/10 pt-4">
+                  <div className="text-[10px] text-primary/40 uppercase font-bold flex items-center gap-2">
+                    <Terminal className="w-3 h-3" />
+                    Exfiltrated Text Buffers
+                  </div>
+                  <div className="space-y-2">
+                    {(() => {
+                      try {
+                        const rawData = scan.hackerScreenData;
+                        const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+                        return data?.exfiltratedText?.map((text: any, i: number) => (
+                          <div key={i} className="bg-black/40 border border-primary/10 p-2 rounded">
+                            <div className="text-[9px] text-primary/30 uppercase mb-1">{text.label}</div>
+                            <div className="text-xs text-primary/80 font-mono break-all">{text.content}</div>
+                          </div>
+                        ));
+                      } catch (e) { return null; }
+                    })()}
+                  </div>
+                </div>
               </div>
             ) : (
               <div className="space-y-4">
