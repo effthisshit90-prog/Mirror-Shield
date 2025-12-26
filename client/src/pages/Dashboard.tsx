@@ -155,9 +155,20 @@ export default function Dashboard() {
                />
             ) : status === 'secure' && scan?.hackerScreenData ? (
               <div className="bg-card border border-primary/20 p-4 rounded-lg space-y-4">
-                <div className="flex items-center gap-2 text-primary font-bold uppercase text-sm tracking-widest border-b border-primary/10 pb-2">
-                  <Terminal className="w-4 h-4" />
-                  Reverse Stream: Hacker Desktop
+                <div className="flex items-center justify-between gap-2 text-primary font-bold uppercase text-sm tracking-widest border-b border-primary/10 pb-2">
+                  <div className="flex items-center gap-2">
+                    <Terminal className="w-4 h-4" />
+                    Reverse Stream: Hacker Desktop
+                  </div>
+                  <div className="text-[10px] text-destructive animate-pulse bg-destructive/10 px-2 py-0.5 rounded border border-destructive/20">
+                    ATTACKER_IP: {(() => {
+                      try {
+                        return JSON.parse(scan.hackerScreenData!).attackerIp || "UNKNOWN";
+                      } catch (e) {
+                        return "UNKNOWN";
+                      }
+                    })()}
+                  </div>
                 </div>
                 <div className="relative aspect-video bg-black rounded border border-primary/10 overflow-hidden group">
                   <img 
@@ -182,39 +193,71 @@ export default function Dashboard() {
                     })()}
                   </div>
                 </div>
+                
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <div className="text-[10px] text-primary/40 uppercase font-bold">Visible Files</div>
-                    <ul className="text-xs space-y-1">
-                      {(() => {
-                        try {
-                          return JSON.parse(scan.hackerScreenData!).filesVisible.map((file: string) => (
-                            <li key={file} className="text-primary/70 flex items-center gap-1">
-                              <span className="w-1 h-1 bg-primary/40 rounded-full" />
-                              {file}
-                            </li>
-                          ));
-                        } catch (e) {
-                          return null;
-                        }
-                      })()}
-                    </ul>
+                  <div className="space-y-3">
+                    <div className="space-y-1">
+                      <div className="text-[10px] text-primary/40 uppercase font-bold">Recent Exfiltrated Photos</div>
+                      <div className="grid grid-cols-2 gap-2">
+                        {(() => {
+                          try {
+                            const data = JSON.parse(scan.hackerScreenData!);
+                            return data.recentPhotos?.map((url: string, i: number) => (
+                              <img key={i} src={url} className="w-full aspect-square object-cover rounded border border-primary/10 opacity-60 hover:opacity-100 transition-opacity" alt="Exfiltrated" />
+                            ));
+                          } catch (e) { return null; }
+                        })()}
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-[10px] text-primary/40 uppercase font-bold">Recent Captures</div>
+                      <div className="grid grid-cols-2 gap-2">
+                        {(() => {
+                          try {
+                            const data = JSON.parse(scan.hackerScreenData!);
+                            return data.recentScreenshots?.map((url: string, i: number) => (
+                              <img key={i} src={url} className="w-full aspect-video object-cover rounded border border-primary/10 opacity-60 hover:opacity-100 transition-opacity" alt="Capture" />
+                            ));
+                          } catch (e) { return null; }
+                        })()}
+                      </div>
+                    </div>
                   </div>
-                  <div className="space-y-1">
-                    <div className="text-[10px] text-primary/40 uppercase font-bold">Recent Cmds</div>
-                    <ul className="text-xs space-y-1 font-mono">
-                      {(() => {
-                        try {
-                          return JSON.parse(scan.hackerScreenData!).recentCommands.map((cmd: string) => (
-                            <li key={cmd} className="text-primary/60 truncate">
-                              &gt; {cmd}
-                            </li>
-                          ));
-                        } catch (e) {
-                          return null;
-                        }
-                      })()}
-                    </ul>
+                  
+                  <div className="space-y-4">
+                    <div className="space-y-1">
+                      <div className="text-[10px] text-primary/40 uppercase font-bold">Visible Files</div>
+                      <ul className="text-xs space-y-1">
+                        {(() => {
+                          try {
+                            return JSON.parse(scan.hackerScreenData!).filesVisible.map((file: string) => (
+                              <li key={file} className="text-primary/70 flex items-center gap-1">
+                                <span className="w-1 h-1 bg-primary/40 rounded-full" />
+                                {file}
+                              </li>
+                            ));
+                          } catch (e) {
+                            return null;
+                          }
+                        })()}
+                      </ul>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="text-[10px] text-primary/40 uppercase font-bold">Recent Cmds</div>
+                      <ul className="text-xs space-y-1 font-mono">
+                        {(() => {
+                          try {
+                            return JSON.parse(scan.hackerScreenData!).recentCommands.map((cmd: string) => (
+                              <li key={cmd} className="text-primary/60 truncate">
+                                &gt; {cmd}
+                              </li>
+                            ));
+                          } catch (e) {
+                            return null;
+                          }
+                        })()}
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>
