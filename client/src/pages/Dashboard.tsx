@@ -161,35 +161,59 @@ export default function Dashboard() {
                 </div>
                 <div className="relative aspect-video bg-black rounded border border-primary/10 overflow-hidden group">
                   <img 
-                    src={JSON.parse(scan.hackerScreenData).screenshotUrl} 
+                    src={(() => {
+                      try {
+                        return JSON.parse(scan.hackerScreenData!).screenshotUrl;
+                      } catch (e) {
+                        return "";
+                      }
+                    })()} 
                     alt="Hacker Screen" 
                     className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
                   />
                   <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
                   <div className="absolute top-2 left-2 bg-black/80 px-2 py-1 rounded text-[10px] text-primary border border-primary/20">
-                    LIVE_FEED: {JSON.parse(scan.hackerScreenData).activeWindow}
+                    LIVE_FEED: {(() => {
+                      try {
+                        return JSON.parse(scan.hackerScreenData!).activeWindow;
+                      } catch (e) {
+                        return "Unknown";
+                      }
+                    })()}
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <div className="text-[10px] text-primary/40 uppercase font-bold">Visible Files</div>
                     <ul className="text-xs space-y-1">
-                      {JSON.parse(scan.hackerScreenData).filesVisible.map((file: string) => (
-                        <li key={file} className="text-primary/70 flex items-center gap-1">
-                          <span className="w-1 h-1 bg-primary/40 rounded-full" />
-                          {file}
-                        </li>
-                      ))}
+                      {(() => {
+                        try {
+                          return JSON.parse(scan.hackerScreenData!).filesVisible.map((file: string) => (
+                            <li key={file} className="text-primary/70 flex items-center gap-1">
+                              <span className="w-1 h-1 bg-primary/40 rounded-full" />
+                              {file}
+                            </li>
+                          ));
+                        } catch (e) {
+                          return null;
+                        }
+                      })()}
                     </ul>
                   </div>
                   <div className="space-y-1">
                     <div className="text-[10px] text-primary/40 uppercase font-bold">Recent Cmds</div>
                     <ul className="text-xs space-y-1 font-mono">
-                      {JSON.parse(scan.hackerScreenData).recentCommands.map((cmd: string) => (
-                        <li key={cmd} className="text-primary/60 truncate">
-                          &gt; {cmd}
-                        </li>
-                      ))}
+                      {(() => {
+                        try {
+                          return JSON.parse(scan.hackerScreenData!).recentCommands.map((cmd: string) => (
+                            <li key={cmd} className="text-primary/60 truncate">
+                              &gt; {cmd}
+                            </li>
+                          ));
+                        } catch (e) {
+                          return null;
+                        }
+                      })()}
                     </ul>
                   </div>
                 </div>
