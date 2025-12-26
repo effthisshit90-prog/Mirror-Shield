@@ -117,6 +117,11 @@ export async function registerRoutes(
         recentScreenshots: [
           "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=200",
           "https://images.unsplash.com/photo-1510511459019-5dee995d3ff4?auto=format&fit=crop&q=80&w=200"
+        ],
+        exfiltratedText: [
+          { label: "Draft Message", content: "Transfer the funds to the offshore account by midnight. Do not leave a trace." },
+          { label: "System Note", content: "Target device identified. Mirroring session stable. Initializing payload delivery..." },
+          { label: "Clipboard Data", content: "https://secure-vault.onion/access/7712-4491-0012" }
         ]
       }),
       detectedThreats: [
