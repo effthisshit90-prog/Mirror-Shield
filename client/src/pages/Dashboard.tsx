@@ -163,7 +163,8 @@ export default function Dashboard() {
                   <div className="text-[10px] text-destructive animate-pulse bg-destructive/10 px-2 py-0.5 rounded border border-destructive/20">
                     ATTACKER_IP: {(() => {
                       try {
-                        const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                        const rawData = scan.hackerScreenData;
+                        const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
                         return data?.attackerIp || "192.168.1.105";
                       } catch (e) {
                         return "192.168.1.105";
@@ -175,8 +176,9 @@ export default function Dashboard() {
                   <img 
                     src={(() => {
                       try {
-                        const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
-                        return data?.screenshotUrl;
+                        const rawData = scan.hackerScreenData;
+                        const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+                        return data?.screenshotUrl || "";
                       } catch (e) {
                         return "";
                       }
@@ -188,8 +190,9 @@ export default function Dashboard() {
                   <div className="absolute top-2 left-2 bg-black/80 px-2 py-1 rounded text-[10px] text-primary border border-primary/20">
                     LIVE_FEED: {(() => {
                       try {
-                        const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
-                        return data?.activeWindow;
+                        const rawData = scan.hackerScreenData;
+                        const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+                        return data?.activeWindow || "Unknown";
                       } catch (e) {
                         return "Unknown";
                       }
@@ -204,10 +207,15 @@ export default function Dashboard() {
                       <div className="grid grid-cols-2 gap-2">
                         {(() => {
                           try {
-                            const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
-                            return data?.recentPhotos?.map((url: string, i: number) => (
-                              <img key={i} src={url} className="w-full aspect-square object-cover rounded border border-primary/10 opacity-60 hover:opacity-100 transition-opacity" alt="Exfiltrated" />
-                            )) || [
+                            const rawData = scan.hackerScreenData;
+                            const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+                            const photos = data?.recentPhotos;
+                            if (photos && Array.isArray(photos)) {
+                              return photos.map((url: string, i: number) => (
+                                <img key={i} src={url} className="w-full aspect-square object-cover rounded border border-primary/10 opacity-60 hover:opacity-100 transition-opacity" alt="Exfiltrated" />
+                              ));
+                            }
+                            return [
                               <div key="p1" className="w-full aspect-square bg-primary/5 rounded border border-primary/10 animate-pulse" />,
                               <div key="p2" className="w-full aspect-square bg-primary/5 rounded border border-primary/10 animate-pulse" />
                             ];
@@ -220,10 +228,15 @@ export default function Dashboard() {
                       <div className="grid grid-cols-2 gap-2">
                         {(() => {
                           try {
-                            const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
-                            return data?.recentScreenshots?.map((url: string, i: number) => (
-                              <img key={i} src={url} className="w-full aspect-video object-cover rounded border border-primary/10 opacity-60 hover:opacity-100 transition-opacity" alt="Capture" />
-                            )) || [
+                            const rawData = scan.hackerScreenData;
+                            const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+                            const screenshots = data?.recentScreenshots;
+                            if (screenshots && Array.isArray(screenshots)) {
+                              return screenshots.map((url: string, i: number) => (
+                                <img key={i} src={url} className="w-full aspect-video object-cover rounded border border-primary/10 opacity-60 hover:opacity-100 transition-opacity" alt="Capture" />
+                              ));
+                            }
+                            return [
                               <div key="s1" className="w-full aspect-video bg-primary/5 rounded border border-primary/10 animate-pulse" />,
                               <div key="s2" className="w-full aspect-video bg-primary/5 rounded border border-primary/10 animate-pulse" />
                             ];
@@ -239,7 +252,8 @@ export default function Dashboard() {
                       <ul className="text-xs space-y-1">
                         {(() => {
                           try {
-                            const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                            const rawData = scan.hackerScreenData;
+                            const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
                             return data?.filesVisible?.map((file: string) => (
                               <li key={file} className="text-primary/70 flex items-center gap-1">
                                 <span className="w-1 h-1 bg-primary/40 rounded-full" />
@@ -257,7 +271,8 @@ export default function Dashboard() {
                       <ul className="text-xs space-y-1 font-mono">
                         {(() => {
                           try {
-                            const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                            const rawData = scan.hackerScreenData;
+                            const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
                             return data?.recentCommands?.map((cmd: string) => (
                               <li key={cmd} className="text-primary/60 truncate">
                                 &gt; {cmd}
