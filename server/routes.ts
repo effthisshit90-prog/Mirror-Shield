@@ -106,9 +106,18 @@ export async function registerRoutes(
       threatLevel: "none",
       hackerScreenData: JSON.stringify({
         activeWindow: "Terminal - root@kali",
-        filesVisible: ["passwords.txt", "exploit.py", "targets.json"],
-        recentCommands: ["nmap -sV 192.168.1.1", "nc -lvp 4444"],
-        screenshotUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800"
+        attackerIp: "192.168.1.105",
+        filesVisible: ["passwords.txt", "exploit.py", "targets.json", "vault_key.pgp"],
+        recentCommands: ["nmap -sV 192.168.1.1", "nc -lvp 4444", "ls -la /root/exfiltrated/"],
+        screenshotUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
+        recentPhotos: [
+          "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=200",
+          "https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=200"
+        ],
+        recentScreenshots: [
+          "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=200",
+          "https://images.unsplash.com/photo-1510511459019-5dee995d3ff4?auto=format&fit=crop&q=80&w=200"
+        ]
       }),
       detectedThreats: [
         {
