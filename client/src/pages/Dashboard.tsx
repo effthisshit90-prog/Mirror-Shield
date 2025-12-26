@@ -163,9 +163,10 @@ export default function Dashboard() {
                   <div className="text-[10px] text-destructive animate-pulse bg-destructive/10 px-2 py-0.5 rounded border border-destructive/20">
                     ATTACKER_IP: {(() => {
                       try {
-                        return JSON.parse(scan.hackerScreenData!).attackerIp || "UNKNOWN";
+                        const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                        return data?.attackerIp || "192.168.1.105";
                       } catch (e) {
-                        return "UNKNOWN";
+                        return "192.168.1.105";
                       }
                     })()}
                   </div>
@@ -174,7 +175,8 @@ export default function Dashboard() {
                   <img 
                     src={(() => {
                       try {
-                        return JSON.parse(scan.hackerScreenData!).screenshotUrl;
+                        const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                        return data?.screenshotUrl;
                       } catch (e) {
                         return "";
                       }
@@ -186,7 +188,8 @@ export default function Dashboard() {
                   <div className="absolute top-2 left-2 bg-black/80 px-2 py-1 rounded text-[10px] text-primary border border-primary/20">
                     LIVE_FEED: {(() => {
                       try {
-                        return JSON.parse(scan.hackerScreenData!).activeWindow;
+                        const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                        return data?.activeWindow;
                       } catch (e) {
                         return "Unknown";
                       }
@@ -201,10 +204,13 @@ export default function Dashboard() {
                       <div className="grid grid-cols-2 gap-2">
                         {(() => {
                           try {
-                            const data = JSON.parse(scan.hackerScreenData!);
-                            return data.recentPhotos?.map((url: string, i: number) => (
+                            const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                            return data?.recentPhotos?.map((url: string, i: number) => (
                               <img key={i} src={url} className="w-full aspect-square object-cover rounded border border-primary/10 opacity-60 hover:opacity-100 transition-opacity" alt="Exfiltrated" />
-                            ));
+                            )) || [
+                              <div key="p1" className="w-full aspect-square bg-primary/5 rounded border border-primary/10 animate-pulse" />,
+                              <div key="p2" className="w-full aspect-square bg-primary/5 rounded border border-primary/10 animate-pulse" />
+                            ];
                           } catch (e) { return null; }
                         })()}
                       </div>
@@ -214,10 +220,13 @@ export default function Dashboard() {
                       <div className="grid grid-cols-2 gap-2">
                         {(() => {
                           try {
-                            const data = JSON.parse(scan.hackerScreenData!);
-                            return data.recentScreenshots?.map((url: string, i: number) => (
+                            const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                            return data?.recentScreenshots?.map((url: string, i: number) => (
                               <img key={i} src={url} className="w-full aspect-video object-cover rounded border border-primary/10 opacity-60 hover:opacity-100 transition-opacity" alt="Capture" />
-                            ));
+                            )) || [
+                              <div key="s1" className="w-full aspect-video bg-primary/5 rounded border border-primary/10 animate-pulse" />,
+                              <div key="s2" className="w-full aspect-video bg-primary/5 rounded border border-primary/10 animate-pulse" />
+                            ];
                           } catch (e) { return null; }
                         })()}
                       </div>
@@ -230,7 +239,8 @@ export default function Dashboard() {
                       <ul className="text-xs space-y-1">
                         {(() => {
                           try {
-                            return JSON.parse(scan.hackerScreenData!).filesVisible.map((file: string) => (
+                            const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                            return data?.filesVisible?.map((file: string) => (
                               <li key={file} className="text-primary/70 flex items-center gap-1">
                                 <span className="w-1 h-1 bg-primary/40 rounded-full" />
                                 {file}
@@ -247,7 +257,8 @@ export default function Dashboard() {
                       <ul className="text-xs space-y-1 font-mono">
                         {(() => {
                           try {
-                            return JSON.parse(scan.hackerScreenData!).recentCommands.map((cmd: string) => (
+                            const data = typeof scan.hackerScreenData === 'string' ? JSON.parse(scan.hackerScreenData) : scan.hackerScreenData;
+                            return data?.recentCommands?.map((cmd: string) => (
                               <li key={cmd} className="text-primary/60 truncate">
                                 &gt; {cmd}
                               </li>
