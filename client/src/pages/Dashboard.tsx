@@ -187,7 +187,7 @@ export default function Dashboard() {
                     <ul className="text-xs space-y-1 font-mono">
                       {JSON.parse(scan.hackerScreenData).recentCommands.map((cmd: string) => (
                         <li key={cmd} className="text-primary/60 truncate">
-                          > {cmd}
+                          &gt; {cmd}
                         </li>
                       ))}
                     </ul>
